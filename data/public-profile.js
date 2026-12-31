@@ -99,6 +99,47 @@ window.ARCHIVE_DATA = {
     }
   ],
 
+  achievements: [
+    {
+      type: "Academic milestone",
+      value: "9.0",
+      unit: "CGPA",
+      title: "First-year academic performance",
+      description: "Achieved a 9.0 CGPA in the first year of engineering.",
+      tags: ["First year", "Academic achievement"]
+    },
+    {
+      type: "Hackathons",
+      title: "Intra-college hackathon participation",
+      description: "Participated in intra-college hackathons, working on problem statements and exploring practical solutions in a time-constrained environment.",
+      tags: ["Problem solving", "Prototyping", "Teamwork"]
+    },
+    {
+      type: "Currently pursuing",
+      title: "Data Structures & Algorithms",
+      description: "Actively studying DSA across multiple programming languages, with a focus on efficient algorithms, core data structures and logical problem solving.",
+      tags: ["Data structures", "Algorithms", "Multiple languages"]
+    },
+    {
+      type: "Hands-on engineering",
+      title: "Applied software projects",
+      description: "Exploring practical applications through projects in IoT, environmental monitoring and technology-assisted sustainable farming.",
+      tags: ["IoT", "Web interfaces", "Software development"]
+    },
+    {
+      type: "Developer workflow",
+      title: "Git & version control",
+      description: "Practising repository management, branching, merging and collaborative development workflows through coursework and hands-on exercises.",
+      tags: ["Git", "GitHub"]
+    },
+    {
+      type: "Core computer science",
+      title: "Building a strong foundation",
+      description: "Developing knowledge of object-oriented programming, operating systems and computational problem solving through engineering coursework.",
+      tags: ["OOP", "Operating systems", "C / Java / Python"]
+    }
+  ],
+
   currentlyLearning: [
     "Java",
     "Programming fundamentals",

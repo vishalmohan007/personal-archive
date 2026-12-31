@@ -1995,3 +1995,114 @@ body.dark {
     gap: 36px;
   }
 }
+
+/* Achievements — compact portfolio cards with a featured academic milestone. */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(22px, 2.8vw, 32px);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 12px;
+}
+
+.achievement-card:nth-child(2) { border-top-color: var(--teal); }
+.achievement-card:nth-child(3) { border-top-color: var(--orange); }
+
+.achievement-type {
+  color: var(--muted);
+  font-size: .69rem;
+  font-weight: 700;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+
+.achievement-card h3 {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.achievement-card p {
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.65;
+}
+
+.achievement-feature {
+  color: var(--feature-text);
+  background: linear-gradient(145deg, #18334c, #163d47);
+  border-color: #31576a;
+  border-top-color: #76d4c4;
+}
+
+.achievement-feature .achievement-type,
+.achievement-feature p {
+  color: var(--feature-muted);
+}
+
+.achievement-score {
+  font-size: clamp(3.4rem, 6vw, 5rem);
+  line-height: .95;
+  font-weight: 700;
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+  color: #c3f7ea;
+}
+
+.achievement-score span {
+  font-size: .9rem;
+  letter-spacing: .08em;
+  font-weight: 600;
+}
+
+.achievement-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.achievement-tags li {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: .68rem;
+  color: var(--muted);
+}
+
+.achievement-feature .achievement-tags li {
+  color: var(--feature-text);
+  border-color: #5a818d;
+}
+
+.footer-links { flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .achievements-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .desktop-nav { gap: 18px; }
+}
+
+@media (min-width: 651px) and (max-width: 780px) {
+  .desktop-nav { display: none; }
+  .menu-toggle { display: grid; }
+  .mobile-nav.open { display: grid; padding: 15px 24px; border-top: 1px solid var(--line); }
+  .mobile-nav a { padding: 12px; font-size: .85rem; color: var(--muted); }
+}
+
+@media (max-width: 650px) {
+  .achievements-grid { grid-template-columns: 1fr; }
+}

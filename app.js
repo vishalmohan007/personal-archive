@@ -9,6 +9,7 @@
   const timeline = data.timeline || [];
   const patterns = data.patterns || [];
   const skills = data.skills || [];
+  const achievements = data.achievements || [];
   const learning = data.currentlyLearning || [];
   const interests = data.interests || [];
   const about = data.about || {};
@@ -200,6 +201,27 @@
         `
       )
       .join("");
+  }
+
+
+  /* -------------------------
+     ACHIEVEMENTS
+  ------------------------- */
+
+  const achievementsGrid = $("#achievementsGrid");
+
+  if (achievementsGrid) {
+    achievementsGrid.innerHTML = achievements.map(item => `
+      <article class="achievement-card reveal${item.value ? " achievement-feature" : ""}">
+        <span class="achievement-type">${escapeHTML(item.type)}</span>
+        ${item.value ? `<div class="achievement-score">${escapeHTML(item.value)} <span>${escapeHTML(item.unit)}</span></div>` : ""}
+        <h3>${escapeHTML(item.title)}</h3>
+        <p>${escapeHTML(item.description)}</p>
+        <ul class="achievement-tags" aria-label="Areas of focus">
+          ${(item.tags || []).map(tag => `<li>${escapeHTML(tag)}</li>`).join("")}
+        </ul>
+      </article>
+    `).join("");
   }
 
 
