@@ -41,7 +41,7 @@
       .replace("’s Archives", "")
       .replace("'s Archives", "");
 
-    heroTitle.innerHTML = `${escapeHTML(cleanName)}’s<br />Archives`;
+    heroTitle.innerHTML = `${escapeHTML(cleanName)}’s<br />Archives<span class="heading-period">.</span>`;
   }
 
   if ($("#heroEyebrow")) {
@@ -62,7 +62,7 @@
 
   if ($("#statusPill")) {
     $("#statusPill").textContent =
-      profile.status === "Always learning" ? "LOCAL" : "ACTIVE";
+      profile.status === "Always learning" ? "IN PROGRESS" : "ACTIVE";
   }
 
   if ($("#cardStatus")) {
@@ -230,6 +230,7 @@
   if (miniProjectsGrid) {
     miniProjectsGrid.innerHTML = (data.miniProjects || []).map(project => `
       <article class="achievement-card mini-project-card reveal">
+        <div class="project-art" aria-hidden="true"><div class="project-shape"></div><div class="project-shape"></div><div class="project-shape"></div></div>
         <span class="achievement-type">${escapeHTML(project.type)}</span>
         <h4>${escapeHTML(project.title)}</h4>
         <p>${escapeHTML(project.description)}</p>
@@ -544,7 +545,8 @@
   const mobileNav = $("#mobileNav");
 
   menuToggle?.addEventListener("click", () => {
-    mobileNav?.classList.toggle("open");
+    const open = mobileNav?.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(Boolean(open)));
   });
 
   mobileNav
@@ -553,6 +555,7 @@
 
       link.addEventListener("click", () => {
         mobileNav.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
       });
 
     });
@@ -580,6 +583,7 @@
 
         event.preventDefault();
 
+        history.replaceState(null, "", targetId);
         target.scrollIntoView({
           behavior: "auto",
           block: "start"
@@ -589,6 +593,25 @@
 
     });
 
+
+  // Keep navigation synchronized with the reading position.
+  const navLinks = [...document.querySelectorAll(".desktop-nav a, .mobile-nav a")];
+  const navSections = [...new Set(navLinks.map(link => link.getAttribute("href")))]
+    .map(hash => document.querySelector(hash)).filter(Boolean);
+  function updateNavigation() {
+    const y = window.innerHeight * .25;
+    const current = navSections.filter(section => section.getBoundingClientRect().top <= y)
+      .sort((a,b) => b.getBoundingClientRect().top - a.getBoundingClientRect().top)[0];
+    navLinks.forEach(link => {
+      const selected = link.getAttribute("href") === "#" + current?.id;
+      link.classList.toggle("is-active", selected);
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", updateNavigation, {passive:true});
+  window.addEventListener("resize", updateNavigation);
+  updateNavigation();
 
   /* -------------------------
      SCROLL REVEAL
@@ -713,7 +736,7 @@
     const y = Math.max(0, Math.min(range, window.scrollY));
     const phase = y / Math.max(540, height);
     const compact = window.innerWidth <= 650;
-    const distance = compact ? 14 : 30;
+    const distance = compact ? 6 : 14;
     const positions = sections.map(({ section }) => section.getBoundingClientRect());
 
     header.style.setProperty("--progress", y / range);
@@ -723,7 +746,7 @@
 
     const travel = Math.min(y, 1500);
     orbit.style.transform = `translate(-50%, -50%) rotate(${travel * .22}deg)`;
-    heroCard.style.translate = `0 ${Math.min(travel * .12, distance * 2)}px`;
+    heroCard.style.translate = `0 ${Math.min(travel * .035, distance * 2)}px`;
     heroCopy.style.translate = `0 ${-Math.min(travel * .06, distance)}px`;
 
     sections.forEach(({ layers }, i) => {

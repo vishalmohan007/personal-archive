@@ -10,15 +10,15 @@ window.ARCHIVE_DATA = {
     name: "Vishal’s Archives",
 
     description:
-      "An evolving personal space for engineering, learning, ideas, projects, and the moments that shape the journey.",
+      "My journey through computer science, practical software development and continuous learning.",
 
     note:
-      "A public-safe view of Vishal’s interests, learning journey, and personal archive. Private documents and original records remain outside the site.",
+      "Exploring technology, solving problems and turning ideas into real projects.",
 
     status: "Always learning",
 
     eyebrow:
-      "PERSONAL ARCHIVE · ENGINEERING · LEARNING",
+      "COMPUTER SCIENCE · ENGINEERING",
 
     intro:
       "A personal archive built around curiosity, continuous learning, and the small steps that turn ideas into something real.",
@@ -35,19 +35,19 @@ window.ARCHIVE_DATA = {
 
   stats: [
     {
-      value: "03",
-      label: "curated threads",
-      detail: "Learning, academic life, and personal keepsakes."
+      value: "9.0",
+      label: "First-year CGPA",
+      detail: "Academic milestone"
     },
     {
-      value: "100%",
-      label: "local-first",
-      detail: "Designed around privacy and personal control."
+      value: "02",
+      label: "Featured mini projects",
+      detail: "KrishiMitra and BloomPath"
     },
     {
-      value: "∞",
-      label: "room to grow",
-      detail: "An archive that evolves alongside the journey."
+      value: "DSA",
+      label: "Current focus",
+      detail: "Learning across programming languages"
     }
   ],
 
