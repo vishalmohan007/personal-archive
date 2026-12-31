@@ -16,16 +16,16 @@ html {
 }
 
 body {
-  --bg: #f7f6f1;
+  --bg: #f4f7fa;
   --surface: #ffffff;
-  --surface-soft: #eeeee8;
-  --text: #202321;
-  --muted: #777a73;
-  --line: #dcdcd4;
-  --dark: #202421;
-  --feature-bg: #202421;
-  --feature-text: #f7f6f1;
-  --feature-muted: #b9bdb6;
+  --surface-soft: #e9eff4;
+  --text: #16263a;
+  --muted: #526579;
+  --line: #d4dfe8;
+  --dark: #14263c;
+  --feature-bg: #152c43;
+  --feature-text: #edf6fc;
+  --feature-muted: #b9cddd;
   --orange: #e48b42;
   --teal: #137b72;
   --violet: #7860a8;
@@ -49,16 +49,16 @@ body {
 }
 
 body.dark {
-  --bg: #111412;
-  --surface: #191d1a;
-  --surface-soft: #202521;
-  --text: #f3f2eb;
-  --muted: #a7aaa1;
-  --line: #343934;
-  --dark: #f3f2eb;
-  --feature-bg: #191d1a;
-  --feature-text: #f3f2eb;
-  --feature-muted: #b9bdb6;
+  --bg: #0b1422;
+  --surface: #142132;
+  --surface-soft: #17263a;
+  --text: #e8f2fc;
+  --muted: #a4b7ca;
+  --line: #2a3d52;
+  --dark: #e8f2fc;
+  --feature-bg: #101e30;
+  --feature-text: #e8f2fc;
+  --feature-muted: #b9cddd;
 }
 
 
@@ -439,8 +439,8 @@ button {
     ),
     linear-gradient(
       145deg,
-      #185d57,
-      #0b3e3b
+      #16546b,
+      #102a45
     );
 
   color: white;
@@ -1888,9 +1888,22 @@ button {
   background: var(--orange);
   color: white;
 }
-/* Scroll-linked layers echo the orbital artwork on the archive card. */
+/* Technical notebook grid and circuit traces, shared across the archive. */
 body {
   isolation: isolate;
+  --grid-line: rgba(58, 97, 139, .075);
+  --grid-major: rgba(58, 97, 139, .07);
+  --trace-opacity: .15;
+  --tech-wash: rgba(52, 147, 175, .13);
+  --tech-blue: rgba(71, 122, 186, .11);
+}
+
+body.dark {
+  --grid-line: rgba(130, 185, 231, .07);
+  --grid-major: rgba(130, 185, 231, .085);
+  --trace-opacity: .26;
+  --tech-wash: rgba(25, 155, 184, .13);
+  --tech-blue: rgba(57, 108, 200, .16);
 }
 
 .archive-sky {
@@ -1899,50 +1912,56 @@ body {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: var(--bg);
 }
 
-.sky-orbit {
+.tech-grid {
   position: absolute;
-  width: clamp(410px, 63vw, 1080px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: var(--teal);
-  right: -16%;
-  top: -12%;
-  background: radial-gradient(closest-side, currentColor, transparent);
-  opacity: .14;
+  inset: -144px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 144px 144px, 144px 144px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,.6), #000 85%);
 }
 
-.sky-orbit.warm {
-  color: var(--orange);
-  left: -28%;
-  top: 43%;
-  opacity: .18;
-}
-
-body.dark .sky-orbit {
-  opacity: .22;
-}
-
-body.dark .warm {
-  opacity: .12;
-}
-
-.sky-orbit::before,
-.sky-orbit::after {
-  content: "";
+.tech-glow {
   position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-}
-
-.sky-orbit::after {
-  inset: 23% -4%;
-  transform: rotate(-32deg);
+  inset: -25%;
   background:
-    radial-gradient(circle at 1% 41%, currentColor 0 6px, transparent 7px),
-    radial-gradient(circle at 99% 59%, currentColor 0 4px, transparent 5px);
+    radial-gradient(ellipse at 82% 18%, var(--tech-wash), transparent 40%),
+    radial-gradient(ellipse at 12% 68%, var(--tech-blue), transparent 37%);
+}
+
+.tech-circuits {
+  position: absolute;
+  inset: -72px;
+  width: calc(100% + 144px);
+  height: calc(100% + 144px);
+  opacity: var(--trace-opacity);
+}
+
+/* Keep the circuit motif visible through alternate full-width panels. */
+.learning-section,
+.collections-section {
+  background: color-mix(in srgb, var(--surface-soft) 44%, transparent);
+  border-block: 1px solid var(--line);
+}
+
+.journey-section,
+.site-footer {
+  background-color: var(--feature-bg);
+  background-image:
+    linear-gradient(to right, rgba(139, 190, 228, .085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 190, 228, .085) 1px, transparent 1px),
+    radial-gradient(ellipse at top right, rgba(38, 158, 184, .14), transparent 65%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+.journey-card {
+  background: color-mix(in srgb, var(--feature-bg) 94%, #3383a3);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1958,8 +1977,7 @@ body.dark .warm {
 }
 
 @media (max-width: 650px) {
-  .sky-orbit { right: -52%; }
-  .sky-orbit.warm { left: -65%; top: 54%; }
+  .tech-circuits { opacity: calc(var(--trace-opacity) * .7); }
 }
 
 @media print {

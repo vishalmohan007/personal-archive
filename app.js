@@ -604,8 +604,66 @@
   /* Scroll motion follows the viewport in both directions. */
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const header = $(".site-header");
-  const cool = $(".sky-orbit");
-  const warm = $(".sky-orbit.warm");
+  const grid = $(".tech-grid");
+  const glow = $(".tech-glow");
+  const circuit = $(".tech-circuits");
+
+  // Angular traces and terminal pads form the circuit-board motif.
+  function drawCircuits() {
+    const w = circuit.clientWidth;
+    const h = circuit.clientHeight;
+    const ctx = circuit.getContext("2d");
+    if (!ctx || !w || !h) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    circuit.width = Math.round(w * scale);
+    circuit.height = Math.round(h * scale);
+    ctx.scale(scale, scale);
+    ctx.lineWidth = 1.15;
+    ctx.strokeStyle = "#478ba9";
+    ctx.fillStyle = "#478ba9";
+
+    function trace(points, pad = true) {
+      ctx.beginPath();
+      points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.stroke();
+      if (pad) {
+        const [x, y] = points[points.length - 1];
+        ctx.beginPath();
+        ctx.arc(x, y, 3.1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Trace bundles hug both sides, leaving the reading area clear.
+    const edge = Math.min(280, w * .27);
+    const elbow = Math.min(56, edge * .23);
+    for (const side of [1, -1]) {
+      const x = n => side === 1 ? n : w - n;
+      for (let i = 0; i < 8; i++) {
+        const y = 34 + i * 22;
+        const run = edge - i * 7;
+        const end = h * (.26 + i * .065);
+        trace([[x(0), y], [x(run - elbow), y],
+          [x(run), y + elbow], [x(run), end - elbow],
+          [x(run + elbow), end], [x(run + elbow + 25), end]]);
+        const base = h - 34 - i * 22;
+        trace([[x(0), base], [x(run * .58), base],
+          [x(run * .58 + elbow), base - elbow],
+          [x(run * .58 + elbow), base - elbow - 42 - i * 7]]);
+      }
+      for (let i = 0; i < 5; i++) {
+        const px = x(24 + i * 18);
+        const py = h * .5 + i * 17;
+        ctx.strokeRect(px - 2, py - 2, 4, 4);
+      }
+    }
+  }
+
+  drawCircuits();
+  window.addEventListener("resize", drawCircuits);
   const orbit = $(".orbit-system");
   const heroCard = $(".hero-card-wrap");
   const heroCopy = $(".hero-copy");
@@ -624,10 +682,9 @@
     const positions = sections.map(({ section }) => section.getBoundingClientRect());
 
     header.style.setProperty("--progress", y / range);
-    cool.style.transform =
-      `translate3d(${-9 * Math.sin(phase)}vw, ${23 * Math.sin(phase * .85)}vh, 0) rotate(${phase * 65}deg)`;
-    warm.style.transform =
-      `translate3d(${12 * Math.sin(phase * .7)}vw, ${-28 * Math.sin(phase)}vh, 0) rotate(${-phase * 48}deg)`;
+    grid.style.transform = `translate3d(0, ${-(y * .12) % 144}px, 0)`;
+    circuit.style.transform = `translate3d(${18 * Math.sin(phase)}px, ${-54 * Math.sin(phase * .65)}px, 0)`;
+    glow.style.transform = `translate3d(${-8 * Math.sin(phase)}vw, ${16 * Math.sin(phase * .7)}vh, 0)`;
 
     const travel = Math.min(y, 1500);
     orbit.style.transform = `translate(-50%, -50%) rotate(${travel * .22}deg)`;
@@ -657,7 +714,7 @@
     cancelAnimationFrame(frame);
     frame = 0;
     header.style.removeProperty("--progress");
-    [cool, warm, orbit].forEach(el => el.style.removeProperty("transform"));
+    [grid, glow, circuit, orbit].forEach(el => el.style.removeProperty("transform"));
     [heroCard, heroCopy, ...sections.flatMap(item => item.layers)]
       .forEach(el => el.style.removeProperty("translate"));
   }
