@@ -140,6 +140,19 @@ window.ARCHIVE_DATA = {
     }
   ],
 
+  miniProjects: [
+    {
+      type: "AgriTech",
+      title: "KrishiMitra",
+      description: "A platform I built to support farmers in their agricultural practices. It focuses on making agricultural guidance more accessible and helping farmers make informed decisions about their day-to-day farming activities."
+    },
+    {
+      type: "Inclusive EdTech",
+      title: "BloomPath",
+      description: "A learning platform I developed for students with intellectual disabilities, with the goal of making computer-based learning more accessible, supportive and engaging for learners with diverse needs."
+    }
+  ],
+
   currentlyLearning: [
     "Java",
     "Programming fundamentals",

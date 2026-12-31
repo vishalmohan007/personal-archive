@@ -225,6 +225,19 @@
   }
 
 
+  const miniProjectsGrid = $("#miniProjectsGrid");
+
+  if (miniProjectsGrid) {
+    miniProjectsGrid.innerHTML = (data.miniProjects || []).map(project => `
+      <article class="achievement-card mini-project-card reveal">
+        <span class="achievement-type">${escapeHTML(project.type)}</span>
+        <h4>${escapeHTML(project.title)}</h4>
+        <p>${escapeHTML(project.description)}</p>
+      </article>
+    `).join("");
+  }
+
+
   /* -------------------------
      COLLECTIONS
   ------------------------- */
