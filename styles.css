@@ -1876,3 +1876,80 @@ button {
   background: var(--orange);
   color: white;
 }
+/* Scroll-linked layers echo the orbital artwork on the archive card. */
+body {
+  isolation: isolate;
+}
+
+.archive-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-orbit {
+  position: absolute;
+  width: clamp(410px, 63vw, 1080px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--teal);
+  right: -16%;
+  top: -12%;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: .14;
+}
+
+.sky-orbit.warm {
+  color: var(--orange);
+  left: -28%;
+  top: 43%;
+  opacity: .18;
+}
+
+body.dark .sky-orbit {
+  opacity: .22;
+}
+
+body.dark .warm {
+  opacity: .12;
+}
+
+.sky-orbit::before,
+.sky-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.sky-orbit::after {
+  inset: 23% -4%;
+  transform: rotate(-32deg);
+  background:
+    radial-gradient(circle at 1% 41%, currentColor 0 6px, transparent 7px),
+    radial-gradient(circle at 99% 59%, currentColor 0 4px, transparent 5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--orange));
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+}
+
+@media (max-width: 650px) {
+  .sky-orbit { right: -52%; }
+  .sky-orbit.warm { left: -65%; top: 54%; }
+}
+
+@media print {
+  .archive-sky, .site-header::after { display: none; }
+}

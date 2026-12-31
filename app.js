@@ -546,7 +546,7 @@
         event.preventDefault();
 
         target.scrollIntoView({
-          behavior: "smooth",
+          behavior: "auto",
           block: "start"
         });
 
@@ -601,4 +601,71 @@
 
   }
 
+  /* Scroll motion follows the viewport in both directions. */
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const header = $(".site-header");
+  const cool = $(".sky-orbit");
+  const warm = $(".sky-orbit.warm");
+  const orbit = $(".orbit-system");
+  const heroCard = $(".hero-card-wrap");
+  const heroCopy = $(".hero-copy");
+  const sections = Array.from(document.querySelectorAll("main section:not(.hero)"),
+    section => ({ section, layers: Array.from(section.children) }));
+  let frame = 0;
+
+  function paintScroll() {
+    frame = 0;
+    const height = window.innerHeight;
+    const range = Math.max(1, document.documentElement.scrollHeight - height);
+    const y = Math.max(0, Math.min(range, window.scrollY));
+    const phase = y / Math.max(540, height);
+    const compact = window.innerWidth <= 650;
+    const distance = compact ? 14 : 30;
+    const positions = sections.map(({ section }) => section.getBoundingClientRect());
+
+    header.style.setProperty("--progress", y / range);
+    cool.style.transform =
+      `translate3d(${-9 * Math.sin(phase)}vw, ${23 * Math.sin(phase * .85)}vh, 0) rotate(${phase * 65}deg)`;
+    warm.style.transform =
+      `translate3d(${12 * Math.sin(phase * .7)}vw, ${-28 * Math.sin(phase)}vh, 0) rotate(${-phase * 48}deg)`;
+
+    const travel = Math.min(y, 1500);
+    orbit.style.transform = `translate(-50%, -50%) rotate(${travel * .22}deg)`;
+    heroCard.style.translate = `0 ${Math.min(travel * .12, distance * 2)}px`;
+    heroCopy.style.translate = `0 ${-Math.min(travel * .06, distance)}px`;
+
+    sections.forEach(({ layers }, i) => {
+      const { top, bottom, height: size } = positions[i];
+      if (bottom < -100 || top > height + 100) return;
+      const offset = (top + bottom - height) / (size + height);
+      layers.forEach((layer, index) => {
+        const depth = index === 0 ? 1 : .42;
+        layer.style.translate = `0 ${offset * depth * distance}px`;
+      });
+    });
+  }
+
+  function scheduleScroll() {
+    if (!frame && !reduced.matches) frame = requestAnimationFrame(paintScroll);
+  }
+
+  function syncMotion() {
+    if (!reduced.matches) {
+      scheduleScroll();
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = 0;
+    header.style.removeProperty("--progress");
+    [cool, warm, orbit].forEach(el => el.style.removeProperty("transform"));
+    [heroCard, heroCopy, ...sections.flatMap(item => item.layers)]
+      .forEach(el => el.style.removeProperty("translate"));
+  }
+
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll);
+  window.addEventListener("pageshow", scheduleScroll);
+  reduced.addEventListener("change", syncMotion);
+  if ("ResizeObserver" in window) new ResizeObserver(scheduleScroll).observe(document.body);
+  syncMotion();
 })();
