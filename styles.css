@@ -23,6 +23,9 @@ body {
   --muted: #777a73;
   --line: #dcdcd4;
   --dark: #202421;
+  --feature-bg: #202421;
+  --feature-text: #f7f6f1;
+  --feature-muted: #b9bdb6;
   --orange: #e48b42;
   --teal: #137b72;
   --violet: #7860a8;
@@ -53,6 +56,9 @@ body.dark {
   --muted: #a7aaa1;
   --line: #343934;
   --dark: #f3f2eb;
+  --feature-bg: #191d1a;
+  --feature-text: #f3f2eb;
+  --feature-muted: #b9bdb6;
 }
 
 
@@ -1173,9 +1179,9 @@ button {
 ===================================================== */
 
 .journey-section {
-  background: var(--dark);
+  background: var(--feature-bg);
 
-  color: var(--bg);
+  color: var(--feature-text);
 
   width: 100%;
 
@@ -1192,11 +1198,7 @@ button {
 
 .journey-section .section-label,
 .journey-section .section-heading p {
-  color: color-mix(
-    in srgb,
-    var(--bg) 55%,
-    transparent
-  );
+  color: var(--feature-muted);
 }
 
 .journey-grid {
@@ -1215,7 +1217,7 @@ button {
 
   padding: 30px;
 
-  background: var(--dark);
+  background: var(--feature-bg);
 }
 
 .journey-number {
@@ -1241,11 +1243,7 @@ button {
 .journey-card p {
   margin-top: 15px;
 
-  color: color-mix(
-    in srgb,
-    var(--bg) 58%,
-    transparent
-  );
+  color: var(--feature-muted);
 
   font-size: 0.8rem;
 
@@ -1506,9 +1504,9 @@ button {
 .site-footer {
   padding: 75px 24px 25px;
 
-  background: var(--dark);
+  background: var(--feature-bg);
 
-  color: var(--bg);
+  color: var(--feature-text);
 }
 
 .footer-main,
@@ -1541,11 +1539,7 @@ button {
 
   margin-top: 12px;
 
-  color: color-mix(
-    in srgb,
-    var(--bg) 55%,
-    transparent
-  );
+  color: var(--feature-muted);
 
   font-size: 0.8rem;
 }
@@ -1559,11 +1553,7 @@ button {
 }
 
 .footer-links a {
-  color: color-mix(
-    in srgb,
-    var(--bg) 65%,
-    transparent
-  );
+  color: var(--feature-muted);
 }
 
 .footer-bottom {
@@ -1578,11 +1568,7 @@ button {
 
   gap: 20px;
 
-  color: color-mix(
-    in srgb,
-    var(--bg) 45%,
-    transparent
-  );
+  color: var(--feature-muted);
 
   font-size: 0.65rem;
 }
